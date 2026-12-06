@@ -14,7 +14,7 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="css/style.min.css">
+    <link rel="stylesheet" href="css/style.min.css?v=enquiry-modal">
     <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg">
 </head>
 
@@ -919,6 +919,14 @@
                         </div>
 
 
+                        <p
+                            id="formStatus"
+                            class="form-status"
+                            role="status"
+                            aria-live="polite"
+                            hidden
+                        ></p>
+
                         <button type="submit" class="contact-send">
                             Send Enquiry <span>↗</span>
                         </button>
@@ -928,16 +936,9 @@
                             to your business enquiry.
                         </p>
 
-                        <p
-                            id="formStatus"
-                            class="form-status"
-                            role="status"
-                            aria-live="polite"
-                        ></p>
-
                     </form>
 
-                </div>
+                    </div>
 
             </div>
 
@@ -1073,6 +1074,41 @@
 
     </main>
 
-    <script src="./js/script.js" defer></script>
+    <dialog
+        id="enquiryModal"
+        class="enquiry-modal"
+        aria-labelledby="enquiryModalTitle"
+        aria-describedby="enquiryModalMessage"
+    >
+        <div class="enquiry-modal-card">
+            <button
+                type="button"
+                id="enquiryModalClose"
+                class="enquiry-modal-close"
+                aria-label="Close"
+            >
+                ✕
+            </button>
+            <div
+                id="enquiryModalIcon"
+                class="enquiry-modal-icon"
+                aria-hidden="true"
+            >✓</div>
+            <h4 id="enquiryModalTitle">Enquiry received</h4>
+            <p id="enquiryModalMessage">
+                Thank you for getting in touch.
+                We have received your enquiry and will respond shortly.
+            </p>
+            <button
+                type="button"
+                id="enquiryModalOk"
+                class="enquiry-modal-ok"
+            >
+                Okay
+            </button>
+        </div>
+    </dialog>
+
+    <script type="module" src="./js/script.js"></script>
 </body>
 </html>
